@@ -1,0 +1,104 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source: {}
+  downstream_blocks:
+  - clean_missing_values_542
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Load Hospital Quality Data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_hospital_quality_data_542
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source: {}
+  downstream_blocks:
+  - run_data_quality_checks_542
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Clean Missing Values
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_hospital_quality_data_542
+  uuid: clean_missing_values_542
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source: {}
+  downstream_blocks:
+  - export_summary_report_542
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Run Data Quality Checks
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - clean_missing_values_542
+  uuid: run_data_quality_checks_542
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_source: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Export Summary Report
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - run_data_quality_checks_542
+  uuid: export_summary_report_542
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2026-05-05 04:50:46.835628+00:00'
+created_by: admin
+data_integration: null
+description: The pipeline loads us hospital quality data from a public dataset, performs
+  data cleaning by handling missing values, executes data quality checks to ensure
+  data integrity and consistency, and finally generates and exports a summary report
+  summarizing key data insights and metrics. this process facilitates comprehensive
+  data validation and prepares the dataset for downstream analysis or reporting.
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions:
+  great_expectations:
+    blocks: []
+name: Hospital Quality Data Pipeline
+notification_config: {}
+overrides: null
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+state_store_config: {}
+tags: []
+type: python
+uuid: hospital_quality_data_pipeline
+variables_dir: /home/src/mage_data/default_repo
+widgets: []
